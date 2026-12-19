@@ -1,0 +1,21 @@
+[package]
+name = "deformer"
+description = "Clean-room MIT inference implementation of a DeFormer-style 12-stem music source separation model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+matrixmultiply = "0.3"
+rayon = "1"
+realfft = "3"
+rubato = "=0.16.2"
+wgpu = { version = "31", optional = true, default-features = false, features = ["std", "wgsl", "dx12", "metal", "vulkan"] }
+pollster = { version = "0.4", optional = true }
+
+[features]
+default = []
+# Opt-in GPU backend (wgpu compute shaders: Vulkan / DX12 / Metal).
+gpu = ["dep:wgpu", "dep:pollster"]
+
+[dev-dependencies]

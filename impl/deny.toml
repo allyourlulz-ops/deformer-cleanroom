@@ -1,0 +1,17 @@
+# cargo-deny configuration: only MIT-compatible-by-choice licences are accepted.
+# An SPDX expression passes when it can be satisfied with MIT alone
+# (e.g. "MIT", "MIT OR Apache-2.0", "Unlicense OR MIT"). Anything else is rejected.
+[graph]
+all-features = false
+
+[licenses]
+allow = ["MIT"]
+confidence-threshold = 0.9
+private = { ignore = true }
+
+[bans]
+multiple-versions = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

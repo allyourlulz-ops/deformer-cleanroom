@@ -1,0 +1,16 @@
+[package]
+name = "deformer-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "separate"
+path = "src/main.rs"
+
+[dependencies]
+deformer = { path = "../deformer" }
+rayon = "1"
+
+[features]
+gpu = ["deformer/gpu"]
